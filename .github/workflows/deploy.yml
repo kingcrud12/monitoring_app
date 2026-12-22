@@ -74,7 +74,7 @@ jobs:
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
-          REMOTE_DIR: ${{ vars.REMOTE_DIR || 'apps/monitoring_app' }}
+          REMOTE_DIR: ${{ vars.REMOTE_DIR || '/opt/apps/monitoring_app' }}
         run: |
           ssh -i ~/.ssh/id_deploy -p "${{ vars.SSH_PORT || 22 }}" \
             "$SSH_USER@$SSH_HOST" "mkdir -p '$REMOTE_DIR'"
@@ -87,7 +87,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GHCR_USER: ${{ github.actor }}
-          REMOTE_DIR: ${{ vars.REMOTE_DIR || 'apps/monitoring_app' }}
+          REMOTE_DIR: ${{ vars.REMOTE_DIR || '/opt/apps/monitoring_app' }}
           MONITOR_IMAGE: ${{ env.IMAGE }}:${{ github.sha }}
           MONITOR_URL: ${{ vars.MONITOR_URL || 'https://tickeazy.fr' }}
           MONITOR_INTERVAL: ${{ vars.MONITOR_INTERVAL || '10s' }}
@@ -120,7 +120,7 @@ jobs:
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
-          REMOTE_DIR: ${{ vars.REMOTE_DIR || 'apps/monitoring_app' }}
+          REMOTE_DIR: ${{ vars.REMOTE_DIR || '/opt/apps/monitoring_app' }}
         run: |
           sleep 10
           ssh -i ~/.ssh/id_deploy -p "${{ vars.SSH_PORT || 22 }}" \

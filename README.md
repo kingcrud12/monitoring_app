@@ -70,7 +70,7 @@ Chaque push sur `main` déclenche `.github/workflows/deploy.yml` :
 
 | Nom | Défaut |
 | --- | --- |
-| `REMOTE_DIR` | `apps/monitoring_app` |
+| `REMOTE_DIR` | `/opt/apps/monitoring_app` |
 | `SSH_PORT` | `22` |
 | `MONITOR_URL` | `https://tickeazy.fr` |
 | `MONITOR_INTERVAL` | `10s` |
