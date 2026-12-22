@@ -1,2 +1,5 @@
 .git
+.github
 monitor
+docker-compose*.yaml
+README.md

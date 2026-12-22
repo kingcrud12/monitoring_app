@@ -11,6 +11,10 @@ func Monitor(url string) (int, error) {
 		return 0, fmt.Errorf("connection failed : %v", err)
 	}
 
+	if resp.StatusCode == 500 {
+		return 0, fmt.Errorf("Server is down : %v", resp.StatusCode)
+	}
+
 	defer resp.Body.Close()
 
 	return resp.StatusCode, nil
