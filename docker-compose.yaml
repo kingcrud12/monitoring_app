@@ -1,0 +1,5 @@
+services:
+  monitor:
+    build: .
+    command: ["https://tickeazy.fr", "10s"]
+    restart: unless-stopped
